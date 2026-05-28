@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아르케인 D22 주사위</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1b1028);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(128, 0, 255, 0.4);
+      width: 320px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 32px;
+      color: #c084fc;
+    }
+
+    .dice {
+      font-size: 90px;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 20px #a855f7;
+      transition: transform 0.2s ease;
+    }
+
+    button {
+      background: #7e22ce;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #9333ea;
+      transform: scale(1.05);
+    }
+
+    .sub {
+      margin-top: 20px;
+      color: #d4d4d4;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎲 D22 주사위</h1>
+    <div class="dice" id="dice">?</div>
+    <button onclick="rollDice()">굴리기</button>
+    <div class="sub">1 ~ 22 사이 숫자만 나옵니다</div>
+  </div>
+
+  <script>
+    function rollDice() {
+      const dice = document.getElementById('dice');
+
+      dice.style.transform = 'scale(1.2)';
+
+      setTimeout(() => {
+        const result = Math.floor(Math.random() * 22) + 1;
+        dice.textContent = result;
+        dice.style.transform = 'scale(1)';
+      }, 120);
+    }
+  </script>
+</body>
+</html>
